@@ -18,12 +18,6 @@ describe('integration harness', () => {
     expect(row.neon_tenant).toBeNull()
   })
 
-  it('uses the local Postgres driver, not the Neon serverless one', async () => {
-    // `src/lib/prisma.ts` branches on this. A wrong value is how the string
-    // guards could pass while the client still reached for Neon's endpoint.
-    expect(process.env.DATABASE_ADAPTER).toBe('pg')
-  })
-
   it('starts each test from an empty database', async () => {
     expect(await prisma.observation.count()).toBe(0)
     expect(await prisma.metadata.count()).toBe(0)

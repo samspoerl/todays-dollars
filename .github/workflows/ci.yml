@@ -154,7 +154,7 @@ jobs:
       - name: Generate Prisma client
         run: npm run prisma:generate
 
-      # No DATABASE_URL / DIRECT_URL / DATABASE_ADAPTER in this job's env,
+      # No DATABASE_URL / DIRECT_URL in this job's env,
       # deliberately. The suite supplies its own hardcoded local values and
       # `test/integration/support/guard.ts` refuses anything else, so setting
       # them here would only create a way for the wrong one to be set.

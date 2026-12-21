@@ -129,11 +129,6 @@ mirror the `src/` path of what they cover.
   (`current_database()`, and `neon.tenant_id` as the anti-target). The database
   name `todays_dollars_test` is load-bearing in `docker-compose.yml`,
   `support/guard.ts`, `vitest.integration.config.mts`, and `ci.yml`.
-- **`DATABASE_ADAPTER` must be `pg` for the integration suite.**
-  `src/lib/prisma.ts` picks `PrismaNeon` for any other value, and the Neon
-  driver speaks HTTP to Neon's endpoint rather than Postgres to a host — so a
-  wrong value here is how the URL checks could pass while the client still
-  reached for Neon. Pinned in the config and asserted in the guard.
 - **Never add a FRED request without raising the budget deliberately.** FRED
   allows 120 requests/minute per key and the suite spends 4 per run (2 in
   `fred-api.test.ts`, 2 in `inflation-data.test.ts`). `countFredRequest()` in

@@ -19,9 +19,9 @@ let connectionVerified = false
  * actually opened rather than the string we believe opened it.
  *
  * `assertLocalDatabase` reads `process.env`; this asks the server who it is. The
- * two fail independently — a mis-set adapter, a pooler that rewrites the target,
- * or an edit to `vitest.integration.config.mts` that slips past a string match
- * would all still have to get past this.
+ * two fail independently — a pooler that rewrites the target, or an edit to
+ * `vitest.integration.config.mts` that slips past a string match, would still
+ * have to get past this.
  *
  * `neon.tenant_id` is the anti-target check: it is unset on a plain Postgres and
  * present on Neon, so it names the one host this suite must never reach instead

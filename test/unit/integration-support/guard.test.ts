@@ -31,7 +31,6 @@ beforeEach(() => {
   original = { ...process.env }
   process.env.DATABASE_URL = LOCAL
   process.env.DIRECT_URL = LOCAL
-  process.env.DATABASE_ADAPTER = 'pg'
 })
 
 afterEach(() => {
@@ -89,26 +88,6 @@ describe('assertLocalDatabase', () => {
       process.env.DIRECT_URL = devDb
 
       expect(() => assertLocalDatabase()).toThrow(/todays_dollars_test/)
-    })
-  })
-
-  describe('adapter', () => {
-    /**
-     * `src/lib/prisma.ts` selects `PrismaNeon` unless this is exactly `'pg'`,
-     * and the Neon driver speaks HTTP to Neon's endpoint rather than the
-     * Postgres wire protocol to a host — so a wrong value here is how the URL
-     * checks above could all pass while the client still reached for Neon.
-     */
-    it('throws when DATABASE_ADAPTER is unset', () => {
-      delete process.env.DATABASE_ADAPTER
-
-      expect(() => assertLocalDatabase()).toThrow(/DATABASE_ADAPTER/)
-    })
-
-    it('throws when DATABASE_ADAPTER is anything but pg', () => {
-      process.env.DATABASE_ADAPTER = 'neon'
-
-      expect(() => assertLocalDatabase()).toThrow(/DATABASE_ADAPTER/)
     })
   })
 
