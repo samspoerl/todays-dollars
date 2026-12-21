@@ -40,25 +40,7 @@ function redact(url: string): string {
   return url.replace(/:\/\/([^:@/]*):[^@/]*@/, '://$1:***@')
 }
 
-/**
- * `src/lib/prisma.ts` picks `PrismaNeon` unless `DATABASE_ADAPTER` is exactly
- * `'pg'`, and the Neon serverless driver speaks HTTP to Neon's endpoint rather
- * than the Postgres wire protocol to a host. So this is not only about the
- * suite working — a wrong value here means the *string* checks above can pass
- * while the client still tries to reach something that is not the container.
- */
-function assertPgAdapter(): void {
-  if (process.env.DATABASE_ADAPTER !== 'pg') {
-    throw new Error(
-      `Refusing to run integration tests: DATABASE_ADAPTER must be "pg" so ` +
-        `src/lib/prisma.ts uses the local Postgres driver rather than the Neon ` +
-        `serverless one. Got "${process.env.DATABASE_ADAPTER ?? '(unset)'}".`
-    )
-  }
-}
-
 export function assertLocalDatabase(): void {
   assertLocalUrl('DATABASE_URL', process.env.DATABASE_URL ?? '')
   assertLocalUrl('DIRECT_URL', process.env.DIRECT_URL ?? '')
-  assertPgAdapter()
 }

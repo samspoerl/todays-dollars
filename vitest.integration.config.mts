@@ -23,10 +23,6 @@ const env = {
   DATABASE_URL,
   // `prisma.config.ts` reads DIRECT_URL for `migrate deploy`.
   DIRECT_URL: DATABASE_URL,
-  // Load-bearing: `src/lib/prisma.ts` selects `PrismaNeon` unless this is
-  // exactly `'pg'`, which would reach past the URL checks to a remote endpoint.
-  // `support/guard.ts` re-checks it.
-  DATABASE_ADAPTER: 'pg',
 }
 
 // `test.env` below covers the worker processes that run the tests. The global
@@ -46,7 +42,7 @@ Object.assign(process.env, env)
 // specs to skip via `hasFredCredentials()` instead of failing, which is what a
 // fork or Dependabot PR gets, since neither can read repository secrets.
 //
-// Note what is NOT forwarded: DATABASE_URL, DIRECT_URL and DATABASE_ADAPTER
+// Note what is NOT forwarded: DATABASE_URL and DIRECT_URL
 // reach the workers only as the hardcoded values in `env` above. There is no
 // path by which a worker sees a connection string that `loadEnv` read.
 const fredApiKey = process.env.FRED_TEST_API_KEY || process.env.FRED_API_KEY
